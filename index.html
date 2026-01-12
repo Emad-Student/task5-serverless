@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task 5 - Serverless Function</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            max-width: 600px;
+            text-align: center;
+        }
+        h1 {
+            color: #667eea;
+            margin-bottom: 20px;
+        }
+        button {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.1em;
+            border-radius: 8px;
+            cursor: pointer;
+            margin: 10px;
+        }
+        button:hover {
+            background: #764ba2;
+        }
+        #result {
+            margin-top: 20px;
+            padding: 20px;
+            background: #f0f4ff;
+            border-radius: 10px;
+            text-align: left;
+            display: none;
+        }
+        pre {
+            background: #1e1e1e;
+            color: #00ff00;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🚀 Task 5: Serverless Function</h1>
+        <p>Click the button to call the serverless function!</p>
+        
+        <button onclick="callFunction()">Call Serverless Function</button>
+        <button onclick="callWithName()">Call with Your Name</button>
+        
+        <div id="result">
+            <h3>Response:</h3>
+            <pre id="output"></pre>
+        </div>
+    </div>
+    
+    <script>
+        async function callFunction() {
+            const resultDiv = document.getElementById('result');
+            const outputPre = document.getElementById('output');
+            
+            try {
+                const response = await fetch('/.netlify/functions/hello');
+                const data = await response.json();
+                
+                outputPre.textContent = JSON.stringify(data, null, 2);
+                resultDiv.style.display = 'block';
+            } catch (error) {
+                outputPre.textContent = 'Error: ' + error.message;
+                resultDiv.style.display = 'block';
+            }
+        }
+        
+        async function callWithName() {
+            const name = prompt('Enter your name:') || 'Student';
+            const resultDiv = document.getElementById('result');
+            const outputPre = document.getElementById('output');
+            
+            try {
+                const response = await fetch(`/.netlify/functions/hello?name=${name}`);
+                const data = await response.json();
+                
+                outputPre.textContent = JSON.stringify(data, null, 2);
+                resultDiv.style.display = 'block';
+            } catch (error) {
+                outputPre.textContent = 'Error: ' + error.message;
+                resultDiv.style.display = 'block';
+            }
+        }
+    </script>
+</body>
+</html>
